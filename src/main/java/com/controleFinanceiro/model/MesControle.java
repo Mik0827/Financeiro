@@ -3,6 +3,7 @@ package com.controleFinanceiro.model;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; // Adicionar esta importação
 
 @Entity
 public class MesControle {
@@ -16,6 +17,7 @@ public class MesControle {
     private String nome;
 
     @OneToMany(mappedBy = "mesControle", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnoreProperties("mesControle") // Ignorar a referência de volta ao serializar
     private List<Despesa> despesas = new ArrayList<>();
 
     // Construtores

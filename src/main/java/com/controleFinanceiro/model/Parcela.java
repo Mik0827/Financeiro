@@ -2,6 +2,7 @@ package com.controleFinanceiro.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; // Adicionar esta importação
 
 @Entity
 public class Parcela {
@@ -23,6 +24,7 @@ public class Parcela {
 
     @ManyToOne
     @JoinColumn(name = "despesa_id", nullable = false)
+    @JsonIgnoreProperties("parcelas") // Ignorar a lista de parcelas ao serializar a despesa
     private Despesa despesa;
 
     // Construtores

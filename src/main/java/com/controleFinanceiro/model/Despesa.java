@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties; // Adicionar esta importação
 
 @Entity
 public class Despesa {
@@ -27,11 +28,13 @@ public class Despesa {
     private Integer totalParcelas;
     private Integer parcelasPagas = 0;
 
-    @OneToMany(mappedBy = "despesa", cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
+    @OneToMany(mappedBy = "despesa", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    @JsonIgnoreProperties("despesa") // Ignorar a referência de volta durante a serialização/desserialização
     private List<Parcela> parcelas = new ArrayList<>();
 
     @ManyToOne
     @JoinColumn(name = "mes_controle_id")
+    @JsonIgnoreProperties("despesas") // Ignorar a lista de despesas ao serializar o mês
     private MesControle mesControle;
 
     // Construtores
